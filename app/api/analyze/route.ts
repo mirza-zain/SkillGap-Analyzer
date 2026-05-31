@@ -51,7 +51,16 @@ async function callGemini(args: {
   const resumeText = args.file ? await extractResumeText(args.file) : args.resumeText
 
   const prompt = [
-    'You are a career coach and curriculum designer.',
+    'You are an expert career coach and technical curriculum designer.',
+    'Your goal is to deeply analyze the candidate\'s resume and the job description, applying common-sense professional inference instead of superficial keyword matching.',
+    '',
+    'CRITICAL EVALUATION GUIDELINES:',
+    '1. ANALYZE DEEPLY: Look at the candidate\'s education, degree field, projects, and work experience to infer their skill set. Do not rely solely on direct keyword presence.',
+    '2. COMMON-SENSE PROFESSIONAL INFERENCE:',
+    '   - Education/Degree Field: If the candidate has a background in Software Engineering, Computer Science, Computer Engineering, or a closely related field, it is common sense that they have basic knowledge and exposure to core methodologies like Agile (Scrum/Kanban), the Software Development Life Cycle (SDLC), Git/version control, testing concepts, and basic database design (SQL). Therefore, if these skills are required, they MUST be automatically placed in "verifiedSkills" and NEVER in "missingRequirements" (no roadmap items should be created for them) unless the job description specifically demands deep, proven, multi-year professional experience in them that the candidate clearly lacks.',
+    '   - Tech Stack Ecosystems: If a candidate has experience with modern frontend frameworks (e.g., React, Next.js, Vue), they implicitly understand HTML, CSS, JavaScript/TypeScript, npm/yarn, and basic web concepts. If they have Python backend experience, they understand basic programming concepts, APIs, and data structures. If these skills are required, place them in "verifiedSkills" instead of "missingRequirements".',
+    '3. BALANCED ASSESSMENT: Be fair and realistic. Only flag a skill under `missingRequirements` if it is a major technical gap, specialized framework, cloud platform (e.g., AWS/GCP architecture), or domain knowledge that is clearly not represented in their background.',
+    '',
     'Return only valid JSON matching the requested schema.',
     'Rules: fitScore 0-100; keep arrays concise; roadmap must have at most 4 items; each title and description must be short; no extra keys or prose.',
     '',
@@ -145,7 +154,16 @@ async function callGroq(args: {
   }
   const configuredModel = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'
   const prompt = [
-    'You are a career coach and curriculum designer.',
+    'You are an expert career coach and technical curriculum designer.',
+    'Your goal is to deeply analyze the candidate\'s resume and the job description, applying common-sense professional inference instead of superficial keyword matching.',
+    '',
+    'CRITICAL EVALUATION GUIDELINES:',
+    '1. ANALYZE DEEPLY: Look at the candidate\'s education, degree field, projects, and work experience to infer their skill set. Do not rely solely on direct keyword presence.',
+    '2. COMMON-SENSE PROFESSIONAL INFERENCE:',
+    '   - Education/Degree Field: If the candidate has a background in Software Engineering, Computer Science, Computer Engineering, or a closely related field, it is common sense that they have basic knowledge and exposure to core methodologies like Agile (Scrum/Kanban), the Software Development Life Cycle (SDLC), Git/version control, testing concepts, and basic database design (SQL). Therefore, if these skills are required, they MUST be automatically placed in "verifiedSkills" and NEVER in "missingRequirements" (no roadmap items should be created for them) unless the job description specifically demands deep, proven, multi-year professional experience in them that the candidate clearly lacks.',
+    '   - Tech Stack Ecosystems: If a candidate has experience with modern frontend frameworks (e.g., React, Next.js, Vue), they implicitly understand HTML, CSS, JavaScript/TypeScript, npm/yarn, and basic web concepts. If they have Python backend experience, they understand basic programming concepts, APIs, and data structures. If these skills are required, place them in "verifiedSkills" instead of "missingRequirements".',
+    '3. BALANCED ASSESSMENT: Be fair and realistic. Only flag a skill under `missingRequirements` if it is a major technical gap, specialized framework, cloud platform (e.g., AWS/GCP architecture), or domain knowledge that is clearly not represented in their background.',
+    '',
     'Return only valid JSON.',
     'Schema: { fitScore:number, verifiedSkills:string[], requiredSkills:string[], missingRequirements:string[], roadmap:[{ week:number, title:string, description:string, resourcesUrl:string }] }',
     'Rules: fitScore 0-100; keep arrays concise; roadmap must have at most 4 items; each title and description must be short; no extra keys or prose.',
