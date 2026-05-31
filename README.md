@@ -24,12 +24,6 @@ Key versions are listed in [package.json](package.json).
 3. LLM returns validated JSON: `{ fitScore, verifiedSkills, requiredSkills, missingRequirements, roadmap }`.
 4. Client saves the result in `sessionStorage` and renders the Analysis page.
 
-Core files:
-- API and LLM logic: [app/api/analyze/route.ts](app/api/analyze/route.ts)
-- Analysis UI: [app/analysis/page.tsx](app/analysis/page.tsx)
-- Home / upload UI: [app/screens/home/page.tsx](app/screens/home/page.tsx)
-- Layout: [app/layout.tsx](app/layout.tsx)
-- Navbar: [app/screens/components/Navbar.tsx](app/screens/components/Navbar.tsx)
 
 ## Setup (local)
 1. Install dependencies:
@@ -74,4 +68,3 @@ Open http://localhost:3000.
 - Expand roadmap personalization and add progress tracking.
 
 ---
-If you want, I can also generate a short slide deck (bullet slides) or speaker notes based on this README.
